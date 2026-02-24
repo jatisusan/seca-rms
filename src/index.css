@@ -15,7 +15,7 @@ ul {
   list-style: none;
 }
 
-input {
+input, textarea {
   outline: none;
   border: none;
   border-radius: 5px;
@@ -25,7 +25,7 @@ input {
   background-color: #0a1224;
 }
 
-input::placeholder {
+input::placeholder, textarea::placeholder {
   color: #6b7bbd;
 }
 
@@ -53,6 +53,24 @@ button {
   margin-bottom: 24px;
   text-align: center;
   color:  #e6edff;
+}
+
+.subtitle {
+  font-size: 22px;
+  margin-bottom: 10px;
+}
+
+.description {
+  font-size: 16px;
+  color: #9aa8d6;
+  margin-bottom: 10px;
+}
+
+.card {
+  background-color: #0a1224;
+  padding: 20px;
+  border-radius: 10px;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
 }
 
 .root-container {
@@ -118,6 +136,13 @@ button {
   flex-direction: column;
   gap: 15px;
 }
+
+.flex-between {
+  display: flex;
+  justify-content: space-around;
+  align-items: flex-start;
+  width: 100%;
+} 
 
 .footer-title {
   font-size: 18px;
