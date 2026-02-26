@@ -1,4 +1,5 @@
 import { useState } from "react";
+import DeleteModal from "../components/DeleteModal";
 
 const FoodMenu = () => {
   const [foodMenuList, setFoodMenuList] = useState([
@@ -24,6 +25,8 @@ const FoodMenu = () => {
   const [description, setDescription] = useState("");
   const [price, setPrice] = useState("");
   const [image, setImage] = useState("");
+  const [isEdit, setIsEdit] = useState(false);
+  const [editId, setEditId] = useState(null);
 
   const handleSubmit = (e) => {
     e.preventDefault();
@@ -39,6 +42,49 @@ const FoodMenu = () => {
     setDescription("");
     setPrice("");
     setImage("");
+  };
+
+  const handleEdit = (data) => {
+    setName(data.name);
+    setDescription(data.description);
+    setPrice(data.price);
+    setImage(data.image);
+    setEditId(data.id);
+    setIsEdit(true);
+  };
+
+  const handleEditSubmit = (e) => {
+    e.preventDefault();
+
+    const foundItem = foodMenuList.find((item) => item.id === editId);
+
+    foundItem.name = name;
+    foundItem.description = description;
+    foundItem.price = price;
+    foundItem.image = image;
+
+    setName("");
+    setDescription("");
+    setPrice("");
+    setImage("");
+    setIsEdit(false);
+    setEditId(null);
+  };
+
+  const [modalState, setModalState] = useState({
+    isOpen: false,
+    deleteId: null,
+  });
+
+  const handleDelete = () => {
+    const updatedList = foodMenuList.filter(
+      (item) => item.id !== modalState.deleteId,
+    );
+    setFoodMenuList(updatedList);
+    setModalState({
+      isOpen: false,
+      deleteId: null,
+    });
   };
 
   return (
@@ -57,16 +103,36 @@ const FoodMenu = () => {
             />
 
             <div>
-              <button style={{ marginRight: "10px" }}>Edit</button>
-              <button>Delete</button>
+              <button
+                style={{ marginRight: "10px" }}
+                onClick={() => handleEdit(item)}
+              >
+                Edit
+              </button>
+              <button
+                onClick={() => {
+                  setModalState({
+                    ...modalState,
+                    deleteId: item.id,
+                    isOpen: true,
+                  });
+                }}
+              >
+                Delete
+              </button>
             </div>
           </div>
         ))}
       </div>
 
       <div>
-        <h2 className="title">Add New Food Item</h2>
-        <form className="flex-col" onSubmit={handleSubmit}>
+        <h2 className="title">
+          {isEdit ? "Edit Food Item" : "Add New Food Item"}
+        </h2>
+        <form
+          className="flex-col"
+          onSubmit={isEdit ? handleEditSubmit : handleSubmit}
+        >
           <input
             type="text"
             placeholder="Food Name"
@@ -91,9 +157,15 @@ const FoodMenu = () => {
             value={image}
             onChange={(e) => setImage(e.target.value)}
           />
-          <button type="submit">Add Food</button>
+          <button type="submit">{isEdit ? "Update Food" : "Add Food"}</button>
         </form>
       </div>
+
+      <DeleteModal
+        isOpen={modalState.isOpen}
+        setIsOpen={(isOpen) => setModalState({ ...modalState, isOpen })}
+        handleDelete={handleDelete}
+      />
     </div>
   );
 };
